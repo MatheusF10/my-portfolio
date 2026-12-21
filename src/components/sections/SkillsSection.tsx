@@ -1,0 +1,30 @@
+import { Link } from '../../lib/router'
+import { groupSkills } from '../../lib/groupSkills'
+import { Container } from '../layout/Container'
+import { Reveal } from '../Reveal'
+import { SectionHeading } from '../SectionHeading'
+import { SkillGroupList } from '../SkillCard'
+import { Button } from '../ui/button'
+
+
+export function SkillsSection() {
+  const groups = groupSkills()
+  if (groups.length === 0) return null
+  return (
+    <Container className="py-24">
+      <SectionHeading
+        eyebrow="Expertise"
+        title="Tools I work with"
+        description="Grouped by area, with my level and years of experience."
+        action={
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/skills">All skills</Link>
+          </Button>
+        }
+      />
+      <Reveal>
+        <SkillGroupList groups={groups} />
+      </Reveal>
+    </Container>
+  )
+}

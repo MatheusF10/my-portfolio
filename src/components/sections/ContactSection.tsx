@@ -1,0 +1,41 @@
+import { ArrowUpRight, Mail } from 'lucide-react'
+import { profile } from '../../content'
+import { Container } from '../layout/Container'
+import { Reveal } from '../Reveal'
+import { Button } from '../ui/button'
+import { Card } from '../ui/card'
+
+export function ContactSection() {
+  const { email, links } = profile.data
+  return (
+    <Container id="contact" className="scroll-mt-24 py-24">
+      <Reveal>
+        <Card className="items-center gap-6 overflow-hidden bg-[radial-gradient(70%_100%_at_50%_0%,oklch(0.7_0.12_295/0.12),transparent)] p-10 text-center sm:p-16">
+          <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">Contact</p>
+          <h2 className="text-gradient max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            Let’s build something together
+          </h2>
+          <p className="max-w-lg text-muted-foreground">
+            Have a project, a question or just want to say hi? My inbox is always open.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {email && (
+              <Button size="lg" asChild>
+                <a href={`mailto:${email}`}>
+                  <Mail /> {email}
+                </a>
+              </Button>
+            )}
+            {links.map((l) => (
+              <Button key={l.url} size="lg" variant="outline" asChild>
+                <a href={l.url} target="_blank" rel="noreferrer">
+                  {l.label} <ArrowUpRight />
+                </a>
+              </Button>
+            ))}
+          </div>
+        </Card>
+      </Reveal>
+    </Container>
+  )
+}

@@ -1,0 +1,36 @@
+import { ArrowUpRight } from 'lucide-react'
+import { Link } from '../../lib/router'
+import { projects } from '../../content'
+import { Container } from '../layout/Container'
+import { ProjectCard } from '../ProjectCard'
+import { Reveal } from '../Reveal'
+import { SectionHeading } from '../SectionHeading'
+import { Button } from '../ui/button'
+
+export function ProjectsSection() {
+  const featured = projects.filter((p) => p.data.featured)
+  if (featured.length === 0) return null
+  return (
+    <Container className="py-24">
+      <SectionHeading
+        eyebrow="Selected work"
+        title="Featured projects"
+        description="A few things I’ve built recently."
+        action={
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/projects">
+              All projects <ArrowUpRight />
+            </Link>
+          </Button>
+        }
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        {featured.map((p, i) => (
+          <Reveal key={p.slug} delay={i * 80}>
+            <ProjectCard project={p} />
+          </Reveal>
+        ))}
+      </div>
+    </Container>
+  )
+}
