@@ -14,9 +14,9 @@ export function LearningSection() {
   const latestArticles = articles.slice(0, 3)
   if (latestCourses.length === 0 && latestArticles.length === 0) return null
   return (
-    <Container className="py-24">
+    <Container className="py-10 sm:py-14 lg:py-20">
       <SectionHeading eyebrow="Learning & writing" title="Always learning" />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
         {latestCourses.length > 0 && (
           <Reveal>
             <Card className="h-full">

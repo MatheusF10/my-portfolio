@@ -11,7 +11,7 @@ export function SkillsSection() {
   const groups = groupSkills()
   if (groups.length === 0) return null
   return (
-    <Container className="py-24">
+    <Container className="py-10 sm:py-14 lg:py-20">
       <SectionHeading
         eyebrow="Expertise"
         title="Tools I work with"

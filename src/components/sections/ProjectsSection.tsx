@@ -11,7 +11,7 @@ export function ProjectsSection() {
   const featured = projects.filter((p) => p.data.featured)
   if (featured.length === 0) return null
   return (
-    <Container className="py-24">
+    <Container className="py-10 sm:py-14 lg:py-20">
       <SectionHeading
         eyebrow="Selected work"
         title="Featured projects"
@@ -24,7 +24,7 @@ export function ProjectsSection() {
           </Button>
         }
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
         {featured.map((p, i) => (
           <Reveal key={p.slug} delay={i * 80}>
             <ProjectCard project={p} />

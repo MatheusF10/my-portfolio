@@ -13,7 +13,7 @@ import { Container } from '../layout/Container'
 export function Hero() {
   const { name, headline, avatar, links, availability, location, cvUrl } = profile.data
   return (
-    <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-16">
+    <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-4 sm:pb-6">
       {/* one soft lavender glow from the top */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,oklch(0.7_0.12_295/0.16),transparent_70%)]" />
       <div

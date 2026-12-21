@@ -16,7 +16,7 @@ export function SectionHeading({
   className?: string
 }) {
   return (
-    <div className={cn('mb-10 flex flex-wrap items-end justify-between gap-4', className)}>
+    <div className={cn('mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8', className)}>
       <div className="max-w-xl">
         <p className="mb-3 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">{eyebrow}</p>
         <h2 className="text-gradient text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>

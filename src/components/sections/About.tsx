@@ -16,9 +16,9 @@ export function About() {
     { label: 'Articles', value: articles.length },
   ]
   return (
-    <Container id="about" className="scroll-mt-24 py-24">
+    <Container id="about" className="scroll-mt-24 py-10 sm:py-14 lg:py-20">
       <SectionHeading eyebrow="About" title="A bit about me" />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
         <Reveal className="md:col-span-2 md:row-span-2">
           <Card className="h-full justify-center p-8">
             <div className="prose-mdx text-lg [&_p]:my-3 [&_p]:text-base [&_p]:sm:text-lg">

@@ -8,7 +8,7 @@ import { Card } from '../ui/card'
 export function ContactSection() {
   const { email, links } = profile.data
   return (
-    <Container id="contact" className="scroll-mt-24 py-24">
+    <Container id="contact" className="scroll-mt-24 py-10 sm:py-14 lg:py-20">
       <Reveal>
         <Card className="items-center gap-6 overflow-hidden bg-[radial-gradient(70%_100%_at_50%_0%,oklch(0.7_0.12_295/0.12),transparent)] p-10 text-center sm:p-16">
           <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">Contact</p>
