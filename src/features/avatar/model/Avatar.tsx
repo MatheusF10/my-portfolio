@@ -9,7 +9,7 @@ import {
   type Mesh,
   type Texture,
 } from 'three'
-import type { AvatarTraits } from '../../content/schemas'
+import type { AvatarTraits } from '../../../content/schemas'
 import {
   makeCollarGeometry,
   makeLapelGeometry,
@@ -20,8 +20,8 @@ import {
   NECK,
   TORSO,
 } from './body'
-import { onAvatarEvent, type AvatarEvent } from './avatarEvents'
-import { createExpressions } from './expressions'
+import { onAvatarEvent, type AvatarEvent } from '../behavior/avatarEvents'
+import { createExpressions } from '../behavior/expressions'
 import { makeGlassesGeometry } from './glasses'
 import { frontZ, makeHeadGeometry, sideX, surfaceFrame } from './head'
 import { BEARD_MOUTH_SCALE, makeMouthGeometry, mouthCut } from './mouth'

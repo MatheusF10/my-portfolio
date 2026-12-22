@@ -1,12 +1,12 @@
 import { ArrowLeft } from 'lucide-react'
 import { useParams } from 'react-router-dom'
-import NotFound from '../../NotFound'
+import NotFound from '../../../components/routing/NotFound'
 import { Container } from '../../../components/layout/Container'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 import { Link } from '../../../lib/router'
 import { articles } from '../../../content'
-import { useMeta } from '../../../lib/useMeta'
+import { useMeta } from '../../../hooks/useMeta'
 
 export default function ArticleDetail() {
   const { slug } = useParams()

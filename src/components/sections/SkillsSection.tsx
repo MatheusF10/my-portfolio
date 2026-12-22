@@ -2,9 +2,9 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from '../../lib/router'
 import { groupSkills } from '../../lib/groupSkills'
 import { Container } from '../layout/Container'
-import { Reveal } from '../Reveal'
-import { SectionHeading } from '../SectionHeading'
-import { SkillGroupList } from '../SkillCard'
+import { Reveal } from '../common/Reveal'
+import { SectionHeading } from '../common/SectionHeading'
+import { SkillGroupList } from '../cards/SkillCard'
 import { Button } from '../ui/button'
 
 

@@ -1,5 +1,5 @@
-import type { Entry } from '../content/collection'
-import type { Skill } from '../content/schemas'
+import type { Entry } from '../../content/collection'
+import type { Skill } from '../../content/schemas'
 
 const LEVELS = ['Beginner', 'Basic', 'Proficient', 'Advanced', 'Expert']
 

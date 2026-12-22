@@ -38,6 +38,7 @@
 | 🛡️ | **Frontmatter validado** | Schemas Zod — conteúdo inválido quebra o build |
 | 🧑‍🎤 | **Avatar 3D procedural** | Three.js / react-three-fiber, configurável por traços; acompanha o visitante pelas secções da homepage, sorri quando ele clica e dá piscadelas |
 | 🧭 | **Rotas baseadas em ficheiros** | Routing com o **ts-file-router**, tecnologia desenvolvida por mim |
+| ✉️ | **Formulário de contacto** | Web3Forms + honeypot, sem expor o email no site |
 | 📐 | **Spec-driven development** | Propostas e specs geridas com OpenSpec |
 | 🤖 | **CI/CD** | GitHub Actions + deploy em GitHub Pages |
 
@@ -101,11 +102,13 @@ my-portfolio/
 │   ├── courses/           #   🎓 cursos
 │   └── skills/            #   🛠️ skills
 ├── 🧩 src/
-│   ├── components/        # UI, secções, layout, MDX
-│   ├── features/avatar/   # 🧑‍🎤 avatar 3D
+│   ├── components/        # ui, layout, sections, cards, common, routing, mdx
+│   ├── features/avatar/   # 🧑‍🎤 avatar 3D (model/ geometria, behavior/ expressões, view/ canvas)
 │   ├── pages/             # 🧭 rotas (page.tsx / layout.tsx)
 │   ├── content/           # schemas Zod + loaders
-│   └── lib/               # utilitários
+│   ├── types/             # declarações (mdx.d.ts)
+│   ├── hooks/             # hooks React (useMeta, useSlidingIndicator)
+│   └── lib/               # utilitários (router, theme, splash…)
 ├── 📐 openspec/           # propostas e specs
 ├── 🖼️ public/             # assets estáticos
 ├── 📜 scripts/            # validação e scaffolding
@@ -151,6 +154,7 @@ Deploy em **GitHub Pages** via `.github/workflows/deploy.yml`. 🚢
 - 👤 Define o teu username em `.github/CODEOWNERS`
 - 🔒 Ativa a branch protection
 - 🌐 Usa `VITE_BASE` para configurar o *base path* (por omissão `/`)
+- ✉️ Formulário de contacto: cria uma chave em [Web3Forms](https://web3forms.com) (o destino do email fica configurado lá) e guarda-a como variável do repositório `WEB3FORMS_KEY` (Settings → Variables). Em local, copia `.env.example` para `.env.local`. Sem chave, o formulário não aparece e ficam só os links sociais.
 
 ---
 

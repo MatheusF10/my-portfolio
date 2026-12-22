@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Button } from '../components/ui/button'
-import { dismissSplash } from '../lib/splash'
-import { useMeta } from '../lib/useMeta'
+import { Button } from '../ui/button'
+import { dismissSplash } from '../../lib/splash'
+import { useMeta } from '../../hooks/useMeta'
 
 export default function NotFound() {
   useMeta('Not found')

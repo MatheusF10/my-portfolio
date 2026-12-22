@@ -9,9 +9,9 @@ import {
   type ReactNode,
   type TransitionEvent,
 } from 'react'
-import type { AvatarTraits } from '../../content/schemas'
-import { cn } from '../../lib/utils'
-import { emitAvatarEvent } from './avatarEvents'
+import type { AvatarTraits } from '../../../content/schemas'
+import { cn } from '../../../lib/utils'
+import { emitAvatarEvent } from '../behavior/avatarEvents'
 import { AvatarView } from './AvatarView'
 
 /**

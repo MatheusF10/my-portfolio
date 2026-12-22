@@ -26,7 +26,6 @@ export const profileSchema = z.object({
   location: z.string().optional(),
   availability: z.string().optional(),
   cvUrl: url.optional(),
-  email: z.email().optional(),
   links: z.array(z.object({ label: z.string(), url })).default([]),
   avatar: avatarTraitsSchema.default(avatarTraitsSchema.parse({})),
 })

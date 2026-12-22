@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useRouteError } from 'react-router-dom'
-import { dismissSplash } from '../lib/splash'
+import { dismissSplash } from '../../lib/splash'
 
 export function RouteError() {
   const error = useRouteError()

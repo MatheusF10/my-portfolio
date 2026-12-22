@@ -9,7 +9,7 @@ import {
   SRGBColorSpace,
   Vector3,
 } from 'three'
-import type { AvatarTraits } from '../../content/schemas'
+import type { AvatarTraits } from '../../../content/schemas'
 import { LAPEL, lapelInner, lapelOuter, OPEN_NECK, TORSO_ARC, torsoPoint } from './body'
 import { headPoint, PHI0, smooth } from './head'
 import { BEARD_MOUTH_SCALE, CLOSED, MOUTH, mouthDistance } from './mouth'

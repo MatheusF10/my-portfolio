@@ -5,8 +5,8 @@ import { LearningSection } from '../components/sections/LearningSection'
 import { ProjectsSection } from '../components/sections/ProjectsSection'
 import { SkillsSection } from '../components/sections/SkillsSection'
 import { profile } from '../content'
-import { AvatarCompanion } from '../features/avatar/AvatarCompanion'
-import { useMeta } from '../lib/useMeta'
+import { AvatarCompanion } from '../features/avatar/view/AvatarCompanion'
+import { useMeta } from '../hooks/useMeta'
 
 export default function Home() {
   useMeta(undefined, profile.data.headline)

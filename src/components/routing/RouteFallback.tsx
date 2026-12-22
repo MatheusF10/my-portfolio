@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { routeLoading } from '../lib/splash'
+import { routeLoading } from '../../lib/splash'
 
 /**
  * Shown while a page's code downloads: a slim gradient bar at the top, which only appears if the wait passes 150 ms

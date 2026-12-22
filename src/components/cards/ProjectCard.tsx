@@ -1,9 +1,9 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Link } from '../lib/router'
-import type { Entry } from '../content/collection'
-import type { Project } from '../content/schemas'
-import { Badge } from './ui/badge'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card'
+import { Link } from '../../lib/router'
+import type { Entry } from '../../content/collection'
+import type { Project } from '../../content/schemas'
+import { Badge } from '../ui/badge'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../ui/card'
 
 export function ProjectCard({ project }: { project: Entry<Project> }) {
   const { title, summary, stack, date } = project.data

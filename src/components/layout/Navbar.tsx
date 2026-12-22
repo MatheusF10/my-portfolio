@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import { cn } from '../../lib/utils'
 import { profile } from '../../content'
-import { useSlidingIndicator } from '../../lib/useSlidingIndicator'
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator'
 import { useTheme } from '../../lib/theme'
 
 const nav = [

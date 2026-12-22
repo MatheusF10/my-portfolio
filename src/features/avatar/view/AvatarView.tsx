@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { AvatarTraits } from '../../content/schemas'
-import { cn } from '../../lib/utils'
-import { smileOnClicks } from './avatarEvents'
+import type { AvatarTraits } from '../../../content/schemas'
+import { cn } from '../../../lib/utils'
+import { smileOnClicks } from '../behavior/avatarEvents'
 import { rememberSlowDevice, staticReason } from './capability'
 import { StaticAvatar } from './StaticAvatar'
 

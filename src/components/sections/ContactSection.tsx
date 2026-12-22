@@ -1,13 +1,15 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { profile } from '../../content'
-import { AvatarAnchor } from '../../features/avatar/AvatarCompanion'
+import { ContactForm } from '../../features/contact/ContactForm'
+import { contactKey } from '../../features/contact/submit'
+import { AvatarAnchor } from '../../features/avatar/view/AvatarCompanion'
 import { Container } from '../layout/Container'
-import { Reveal } from '../Reveal'
+import { Reveal } from '../common/Reveal'
 import { Button } from '../ui/button'
 import { Card } from '../ui/card'
 
 export function ContactSection() {
-  const { email, links } = profile.data
+  const { links } = profile.data
   return (
     <Container id="contact" data-avatar-section className="scroll-mt-24 py-10 sm:py-14 lg:py-20">
       <Reveal>
@@ -18,16 +20,10 @@ export function ContactSection() {
             Let’s build something together
           </h2>
           <p className="max-w-lg text-muted-foreground">
-            Have a project, a question or just want to say hi? My inbox is always open.
+            Have a project, a question or just want to say hi? Send me a message{contactKey ? '' : ' on one of these channels'}.
           </p>
+          {contactKey && <ContactForm />}
           <div className="flex flex-wrap justify-center gap-3">
-            {email && (
-              <Button size="lg" asChild>
-                <a href={`mailto:${email}`}>
-                  <Mail /> {email}
-                </a>
-              </Button>
-            )}
             {links.map((l) => (
               <Button key={l.url} size="lg" variant="outline" asChild>
                 <a href={l.url} target="_blank" rel="noreferrer">

@@ -1,7 +1,7 @@
 import { PageShell } from '../../components/layout/PageShell'
-import { SkillGroupList } from '../../components/SkillCard'
+import { SkillGroupList } from '../../components/cards/SkillCard'
 import { groupSkills } from '../../lib/groupSkills'
-import { useMeta } from '../../lib/useMeta'
+import { useMeta } from '../../hooks/useMeta'
 
 export default function Skills() {
   useMeta('Skills', 'Technical skills')

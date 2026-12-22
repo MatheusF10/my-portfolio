@@ -1,10 +1,10 @@
 import { ArrowUpRight, Award } from 'lucide-react'
 import { PageShell } from '../../components/layout/PageShell'
-import { Reveal } from '../../components/Reveal'
+import { Reveal } from '../../components/common/Reveal'
 import { Button } from '../../components/ui/button'
 import { Card, CardTitle } from '../../components/ui/card'
 import { courses } from '../../content'
-import { useMeta } from '../../lib/useMeta'
+import { useMeta } from '../../hooks/useMeta'
 
 /** Dates are stored as UTC midnight; format in UTC so the month never shifts. */
 const formatDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })

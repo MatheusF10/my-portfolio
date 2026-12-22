@@ -1,5 +1,5 @@
 import { cn } from '../../lib/utils'
-import { useSlidingIndicator } from '../../lib/useSlidingIndicator'
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator'
 
 export type SegmentedOption<V extends string> = { value: V; label: string }
 

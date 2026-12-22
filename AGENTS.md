@@ -26,6 +26,8 @@ Behaviour changes are proposed in `openspec/changes/` and validated with `npm ru
 
 ## 3D avatar (`src/features/avatar/`)
 
+Subfolders: `model/` (geometry, textures, `Avatar.tsx`), `behavior/` (`expressions.ts`, `avatarEvents.ts`), `view/` (canvas, companion, view, capability).
+
 - The model is procedural, so it can only be judged from renders: **verify changes with screenshots**, not just typecheck.
 - The site first paints the still `public/avatar.png` and fades the 3D model in later. `capability.ts` sends software renderers (SwiftShader) to the still image only.
 - **Expressions:** the mouth rests closed. `mouth.ts` builds every part open with the closed shape as a morph target, and one value, `open` (0..1), drives the morphs, the skin cut and the beard fade together. `expressions.ts` is a pure scheduler (smile, one-eye wink, irregular blinks, greetings) with Vitest tests. The page talks to the canvas through `avatarEvents.ts`: clicks on links and buttons emit `smile`, and arrivals at a section emit `greet`.

@@ -34,6 +34,8 @@ jobs:
         env:
           # Project pages live under /<repo>/; use "/" for a user site or custom domain.
           VITE_BASE: /${{ github.event.repository.name }}/
+          # Contact form key (repository variable, Settings > Variables). Empty hides the form.
+          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
       - run: cp dist/index.html dist/404.html # SPA deep-link fallback
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }

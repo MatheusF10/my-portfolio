@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { AvatarAnchor } from '../features/avatar/AvatarCompanion'
-import { cn } from '../lib/utils'
+import { AvatarAnchor } from '../../features/avatar/view/AvatarCompanion'
+import { cn } from '../../lib/utils'
 
 /**
  * Eyebrow → title → description hierarchy used by every home section. `avatar` names the anchor

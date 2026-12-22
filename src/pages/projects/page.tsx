@@ -1,7 +1,7 @@
 import { PageShell } from '../../components/layout/PageShell'
-import { ProjectCard } from '../../components/ProjectCard'
+import { ProjectCard } from '../../components/cards/ProjectCard'
 import { projects } from '../../content'
-import { useMeta } from '../../lib/useMeta'
+import { useMeta } from '../../hooks/useMeta'
 
 export default function Projects() {
   useMeta('Projects', 'Selected projects')

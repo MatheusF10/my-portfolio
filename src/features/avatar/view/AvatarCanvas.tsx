@@ -2,8 +2,8 @@ import { Environment, Lightformer } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ACESFilmicToneMapping } from 'three'
-import type { AvatarTraits } from '../../content/schemas'
-import { Avatar } from './Avatar'
+import type { AvatarTraits } from '../../../content/schemas'
+import { Avatar } from '../model/Avatar'
 import { FpsGuard } from './FpsGuard'
 
 const REVEAL_FRAMES = 3 // frames drawn (textures uploaded, shadow map filled) before the canvas is revealed

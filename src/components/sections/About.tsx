@@ -1,17 +1,16 @@
-import { Clock, Download, Link2, Mail, MapPin, type LucideIcon } from 'lucide-react'
+import { Clock, Download, Link2, MapPin, type LucideIcon } from 'lucide-react'
 import { articles, courses, profile, projects, skills } from '../../content'
 import { Container } from '../layout/Container'
-import { Reveal } from '../Reveal'
-import { SectionHeading } from '../SectionHeading'
+import { Reveal } from '../common/Reveal'
+import { SectionHeading } from '../common/SectionHeading'
 import { Card, CardDescription, CardTitle } from '../ui/card'
 
 /** Bento grid: bio, contact info and a few numbers computed from the content. */
 export function About() {
-  const { location, email, availability, cvUrl, links } = profile.data
+  const { location, availability, cvUrl, links } = profile.data
   const details: { icon: LucideIcon; label: string; value: string; href?: string }[] = [
     ...(location ? [{ icon: MapPin, label: 'Location', value: location }] : []),
     ...(availability ? [{ icon: Clock, label: 'Availability', value: availability }] : []),
-    ...(email ? [{ icon: Mail, label: 'Email', value: email, href: `mailto:${email}` }] : []),
     ...links.map((l) => ({
       icon: Link2,
       label: l.label,

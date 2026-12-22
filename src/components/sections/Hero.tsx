@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react'
 import { Link } from '../../lib/router'
-import { AvatarAnchor } from '../../features/avatar/AvatarCompanion'
+import { AvatarAnchor } from '../../features/avatar/view/AvatarCompanion'
 import { profile } from '../../content'
 import { Badge } from '../ui/badge'
 import { BrandIcon, hasBrandIcon } from '../ui/brand-icon'

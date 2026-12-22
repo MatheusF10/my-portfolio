@@ -2,9 +2,9 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from '../../lib/router'
 import { projects } from '../../content'
 import { Container } from '../layout/Container'
-import { ProjectCard } from '../ProjectCard'
-import { Reveal } from '../Reveal'
-import { SectionHeading } from '../SectionHeading'
+import { ProjectCard } from '../cards/ProjectCard'
+import { Reveal } from '../common/Reveal'
+import { SectionHeading } from '../common/SectionHeading'
 import { Button } from '../ui/button'
 
 export function ProjectsSection() {

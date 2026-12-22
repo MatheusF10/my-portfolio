@@ -5,7 +5,7 @@ import { Badge } from '../../components/ui/badge'
 import { Card, CardDescription, CardTitle } from '../../components/ui/card'
 import { Link } from '../../lib/router'
 import { articles } from '../../content'
-import { useMeta } from '../../lib/useMeta'
+import { useMeta } from '../../hooks/useMeta'
 
 const ALL = '__all__'
 
