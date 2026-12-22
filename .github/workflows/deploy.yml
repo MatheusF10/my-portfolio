@@ -10,11 +10,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # actions/checkout only supports SHA-1; this repo uses SHA-256 objects.
       - name: Checkout (SHA-256)
@@ -39,5 +36,12 @@ jobs:
       - run: cp dist/index.html dist/404.html # SPA deep-link fallback
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
