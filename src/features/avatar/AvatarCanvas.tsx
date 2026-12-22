@@ -36,6 +36,10 @@ function Warmup({ compiled, onCompiled, onReady }: { compiled: boolean; onCompil
  * Studio render of the avatar: filmic tone mapping, an image-based light built from local
  * softboxes (no HDR download), and a soft shadow-casting key light for contact shading.
  */
+/** Phones and tablets: the section avatar is ~80 px, so a lower pixel ratio and shadow map are invisible there. */
+const LIGHT_GPU = matchMedia('(pointer: coarse)').matches
+const SHADOW_MAP = LIGHT_GPU ? 1024 : 2048
+
 export default function AvatarCanvas({
   traits,
   active,
@@ -53,7 +57,7 @@ export default function AvatarCanvas({
     <Canvas
       frameloop={active && compiled ? 'always' : 'never'}
       camera={{ position: [0, 0, 3.6], fov: 35 }}
-      dpr={[1, 2]}
+      dpr={[1, LIGHT_GPU ? 1.5 : 2]}
       // Measure layout size, not the transformed box: the hero animates this element's
       // scale on entry, and a canvas measured mid-animation would stay too small.
       resize={{ offsetSize: true }}
@@ -66,7 +70,7 @@ export default function AvatarCanvas({
         position={[2, 3, 4]}
         intensity={1.6}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[SHADOW_MAP, SHADOW_MAP]}
         shadow-bias={-0.0003}
         shadow-normalBias={0.02}
         shadow-radius={6}

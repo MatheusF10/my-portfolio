@@ -33,7 +33,9 @@ export function Reveal({ className, style, delay = 0, ...props }: ComponentProps
       ref={ref}
       style={{ transitionDelay: `${delay}ms`, ...style }}
       className={cn(
-        'transition duration-700 ease-out motion-reduce:transition-none',
+        // Only the two compositor properties (Tailwind's translate is its own property, not transform):
+        // the default `transition` also lists filter, colours and shadows, which can force repaints.
+        'transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none',
         shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100',
         className,
       )}

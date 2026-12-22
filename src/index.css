@@ -195,6 +195,13 @@ html.splash-active :is(.animate-fade-up, .animate-avatar-enter, .animate-page-en
   }
 }
 
+/* Touch devices: no full-page blur (re-rasterised every frame); fade + lift only. */
+@media (pointer: coarse) {
+  .animate-page-enter {
+    animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
 /* `@theme inline` copies the --animate-* values into the utilities, so overriding the variables would not reach them: override the classes. */
 @media (prefers-reduced-motion: reduce) {
   .animate-avatar-enter,

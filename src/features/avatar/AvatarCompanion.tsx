@@ -80,12 +80,14 @@ export function AvatarAnchor({ id, variant = 'section', inline = true }: { id: s
       data-avatar-anchor={id}
       data-open={open || undefined}
       className={cn(
-        'relative shrink-0 transition-[width,height,margin] duration-[750ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none',
+        // Only `width` animates (the gap to the heading is part of it, not a margin): one layout
+        // property per frame instead of three, and a single transitionend.
+        'relative shrink-0 transition-[width] duration-[750ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none',
         variant === 'hero'
           ? 'aspect-square w-full'
           : !inline
             ? 'size-20 sm:size-28'
-            : cn('h-20 sm:h-28', open ? 'mr-4 w-20 sm:mr-6 sm:w-28' : 'w-0'),
+            : cn('h-20 sm:h-28', open ? 'w-24 sm:w-34' : 'w-0'),
       )}
     >
       <div ref={ref} className={cn('absolute top-0 left-0', variant === 'hero' ? 'size-full' : 'size-20 sm:size-28')} />
@@ -238,8 +240,9 @@ export function AvatarCompanion({ traits, children }: { traits: AvatarTraits; ch
     }
     const ro = new ResizeObserver(remeasure)
     ro.observe(w)
+    // Only an anchor finishing opening/closing moves things; the avatar's own style transitions don't.
     const onTransitionEnd = (e: globalThis.TransitionEvent) => {
-      if (e.target !== stage.current) remeasure()
+      if (e.propertyName === 'width' && e.target instanceof HTMLElement && e.target.dataset.avatarAnchor !== undefined) remeasure()
     }
     w.addEventListener('transitionend', onTransitionEnd)
     return () => {
