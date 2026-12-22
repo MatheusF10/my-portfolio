@@ -1,8 +1,49 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/geist';
 
-/* shadcn/ui-style design tokens. The portfolio is dark-only: a near-black canvas with a faint indigo tint and one soft lavender accent. */
+/* Tailwind `dark:` variant follows the `.dark` class on <html> (set before first paint by the script in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* shadcn/ui-style design tokens. Light is the base palette; `.dark` overrides it: a near-black canvas with a faint indigo tint and one soft lavender accent. */
 :root {
+  --background: oklch(0.985 0.004 285);
+  --foreground: oklch(0.18 0.02 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 285);
+  --primary: oklch(0.2 0.02 285);
+  --primary-foreground: oklch(0.98 0.004 285);
+  --secondary: oklch(0.95 0.008 285);
+  --secondary-foreground: oklch(0.18 0.02 285);
+  --muted: oklch(0.96 0.008 285);
+  --muted-foreground: oklch(0.45 0.02 285);
+  --border: oklch(0.2 0.02 285 / 13%);
+  --ring: oklch(0.55 0.17 295);
+  --brand: oklch(0.49 0.19 295);
+  /* indigo -> violet -> magenta (all readable on white) */
+  --grad-1: oklch(0.36 0.13 275);
+  --grad-2: oklch(0.51 0.2 298);
+  --grad-3: oklch(0.57 0.18 340);
+  /* translucent layers that replace hard-coded bg-white/N and bg-black/N */
+  --surface-subtle: oklch(0.2 0.02 285 / 3%);
+  --surface: oklch(0.2 0.02 285 / 5%);
+  --surface-card-hover: oklch(0.2 0.02 285 / 4%);
+  --surface-hover: oklch(0.2 0.02 285 / 9%);
+  --surface-strong: oklch(0.2 0.02 285 / 18%);
+  --border-hover: oklch(0.2 0.02 285 / 30%);
+  --overlay: oklch(1 0 0 / 75%);
+  --overlay-shadow: oklch(0.2 0.02 285 / 18%);
+  --dots: oklch(0.2 0.02 285 / 9%);
+  --selection: oklch(0.7 0.14 305 / 0.4);
+  --selection-foreground: oklch(0.18 0.02 285);
+  --scrollbar-track: oklch(0.2 0.02 285 / 4%);
+  --scrollbar-thumb-a: oklch(0.6 0.1 295 / 0.5);
+  --scrollbar-thumb-b: oklch(0.48 0.15 295 / 0.5);
+  --scrollbar-thumb-hover-a: oklch(0.55 0.12 295 / 0.85);
+  --scrollbar-thumb-hover-b: oklch(0.45 0.16 295 / 0.85);
+  --scrollbar-thumb: oklch(0.48 0.15 295 / 0.4);
+}
+
+:root.dark {
   --background: oklch(0.145 0.015 285);
   --foreground: oklch(0.98 0.004 285);
   --card: oklch(0.185 0.018 285);
@@ -14,15 +55,41 @@
   --muted: oklch(0.21 0.018 285);
   --muted-foreground: oklch(0.72 0.015 285);
   --border: oklch(1 0 0 / 10%);
-  --ring: oklch(0.72 0.12 295);
-  --brand: oklch(0.78 0.11 295);
-  /* single soft accent: white -> lavender */
-  --grad-1: oklch(0.97 0.01 285);
-  --grad-2: oklch(0.8 0.1 295);
-  --grad-3: oklch(0.8 0.1 295);
+  --ring: oklch(0.72 0.14 295);
+  --brand: oklch(0.78 0.12 295);
+  /* periwinkle -> violet -> pink (readable on dark) */
+  --grad-1: oklch(0.87 0.08 260);
+  --grad-2: oklch(0.79 0.13 298);
+  --grad-3: oklch(0.81 0.12 340);
+  --surface-subtle: oklch(1 0 0 / 3%);
+  --surface: oklch(1 0 0 / 5%);
+  --surface-card-hover: oklch(1 0 0 / 6%);
+  --surface-hover: oklch(1 0 0 / 10%);
+  --surface-strong: oklch(1 0 0 / 15%);
+  --border-hover: oklch(1 0 0 / 30%);
+  --overlay: oklch(0 0 0 / 60%);
+  --overlay-shadow: oklch(0 0 0 / 50%);
+  --dots: oklch(1 0 0 / 7%);
+  --selection: oklch(0.76 0.17 310 / 0.55);
+  --selection-foreground: white;
+  --scrollbar-track: oklch(1 0 0 / 3%);
+  --scrollbar-thumb-a: oklch(0.88 0.06 295 / 0.45);
+  --scrollbar-thumb-b: oklch(0.7 0.12 295 / 0.45);
+  --scrollbar-thumb-hover-a: oklch(0.93 0.05 295 / 0.85);
+  --scrollbar-thumb-hover-b: oklch(0.75 0.13 295 / 0.85);
+  --scrollbar-thumb: oklch(0.78 0.11 295 / 0.35);
 }
 
 @theme inline {
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface: var(--surface);
+  --color-surface-card-hover: var(--surface-card-hover);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-strong: var(--surface-strong);
+  --color-border-hover: var(--border-hover);
+  --color-overlay: var(--overlay);
+  --color-overlay-shadow: var(--overlay-shadow);
+  --color-dots: var(--dots);
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -42,15 +109,67 @@
   --color-grad-3: var(--grad-3);
   --animate-avatar-enter: avatar-enter 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-page-enter: page-enter 0.45s ease-out both;
+  --animate-page-enter:
+    page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+    page-enter-blur 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  --animate-nav-enter: nav-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  --animate-route-progress: route-progress 8s cubic-bezier(0.1, 0.6, 0.2, 1) 150ms both;
 }
 
+/*
+ * While the loading screen in index.html is up (`html.splash-active`, see src/lib/splash.ts), entrances are held on
+ * their first frame and start as it fades out. Add any new entrance animation here. The splash colours in
+ * index.html copy the tokens above: keep them in sync.
+ */
+html.splash-active :is(.animate-fade-up, .animate-avatar-enter, .animate-page-enter, .animate-nav-enter) {
+  animation-play-state: paused;
+}
+
+/*
+ * Route enter: fade + lift, and a blur that clears on its own, gentler and longer curve so it does not snap into focus.
+ * `backwards` fill only: a kept end frame would leave blur(0)/identity transform on <main>, making it a containing
+ * block for fixed descendants.
+ */
 @keyframes page-enter {
   from {
     opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes page-enter-blur {
+  from {
+    filter: blur(8px);
+  }
+  to {
+    filter: blur(0);
+  }
+}
+
+@keyframes page-enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nav-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+/* Top progress bar while a page's code loads; the delay keeps it hidden (scaleX 0) for quick loads. */
+@keyframes route-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
   }
 }
 
@@ -76,15 +195,23 @@
   }
 }
 
+/* `@theme inline` copies the --animate-* values into the utilities, so overriding the variables would not reach them: override the classes. */
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --animate-avatar-enter: none;
-    --animate-fade-up: none;
-    --animate-page-enter: none;
+  .animate-avatar-enter,
+  .animate-fade-up,
+  .animate-nav-enter {
+    animation: none;
+  }
+  .animate-page-enter {
+    animation: page-enter-fade 0.3s ease-out backwards;
   }
 }
 
 html {
+  color-scheme: light;
+}
+
+html.dark {
   color-scheme: dark;
 }
 
@@ -103,11 +230,6 @@ body {
 
 /* Custom scrollbar: slim, translucent track with a lavender gradient thumb. In the base layer so utilities such as [scrollbar-width:none] still win. */
 @layer base {
-  :root {
-    --scrollbar-thumb: oklch(0.78 0.11 295 / 0.35);
-    --scrollbar-thumb-hover: oklch(0.8 0.1 295 / 0.7);
-  }
-
   /* Firefox and any engine without ::-webkit-scrollbar. */
   @supports not selector(::-webkit-scrollbar) {
     * {
@@ -122,7 +244,7 @@ body {
   }
 
   ::-webkit-scrollbar-track {
-    background: oklch(1 0 0 / 3%);
+    background: var(--scrollbar-track);
   }
 
   ::-webkit-scrollbar-corner {
@@ -133,12 +255,12 @@ body {
     border: 3px solid transparent;
     border-radius: 999px;
     background-clip: padding-box;
-    background-image: linear-gradient(180deg, oklch(0.88 0.06 295 / 0.45), oklch(0.7 0.12 295 / 0.45));
+    background-image: linear-gradient(180deg, var(--scrollbar-thumb-a), var(--scrollbar-thumb-b));
     transition: background-color 0.2s;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-image: linear-gradient(180deg, oklch(0.93 0.05 295 / 0.85), oklch(0.75 0.13 295 / 0.85));
+    background-image: linear-gradient(180deg, var(--scrollbar-thumb-hover-a), var(--scrollbar-thumb-hover-b));
   }
 
   ::-webkit-scrollbar-thumb:active {
@@ -147,13 +269,13 @@ body {
 }
 
 ::selection {
-  background: oklch(0.76 0.17 310 / 0.55);
-  color: white;
+  background: var(--selection);
+  color: var(--selection-foreground);
 }
 
 /* Signature gradient on display text. */
 .text-gradient {
-  background-image: linear-gradient(100deg, var(--grad-1) 30%, var(--grad-2) 100%);
+  background-image: linear-gradient(100deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%);
   @apply bg-clip-text text-transparent;
 }
 
@@ -169,8 +291,11 @@ body {
 .prose-mdx a { @apply text-foreground underline underline-offset-4 hover:text-brand; }
 .prose-mdx ul { @apply my-4 list-disc pl-6 text-muted-foreground; }
 .prose-mdx ol { @apply my-4 list-decimal pl-6 text-muted-foreground; }
-.prose-mdx code:not(pre code) { @apply rounded bg-white/10 px-1.5 py-0.5 text-sm text-foreground; }
+.prose-mdx code:not(pre code) { @apply rounded bg-surface-hover px-1.5 py-0.5 text-sm text-foreground; }
 .prose-mdx pre { @apply my-4 overflow-x-auto rounded-2xl border border-border bg-card p-4 text-sm; }
+/* rehype-pretty-code dual theme: each token carries --shiki-light / --shiki-dark. */
+.prose-mdx pre code span { color: var(--shiki-light); }
+.dark .prose-mdx pre code span { color: var(--shiki-dark); }
 .prose-mdx blockquote { @apply my-4 border-l-2 border-brand pl-4 italic; }
 .prose-mdx table { @apply my-4 w-full text-left text-sm; }
 .prose-mdx th, .prose-mdx td { @apply border-b border-border px-3 py-2; }

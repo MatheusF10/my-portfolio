@@ -11,8 +11,9 @@ export function ProjectsSection() {
   const featured = projects.filter((p) => p.data.featured)
   if (featured.length === 0) return null
   return (
-    <Container className="py-10 sm:py-14 lg:py-20">
+    <Container data-avatar-section className="py-10 sm:py-14 lg:py-20">
       <SectionHeading
+        avatar="projects"
         eyebrow="Selected work"
         title="Featured projects"
         description="A few things I’ve built recently."

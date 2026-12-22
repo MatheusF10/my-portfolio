@@ -15,7 +15,7 @@ export default defineConfig({
       enforce: 'pre',
       ...mdx({
         remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],
-        rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark', keepBackground: false }]],
+        rehypePlugins: [[rehypePrettyCode, { theme: { light: 'github-light', dark: 'github-dark' }, keepBackground: false }]],
         providerImportSource: '@mdx-js/react',
       }),
     },

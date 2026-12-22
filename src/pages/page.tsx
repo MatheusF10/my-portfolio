@@ -5,18 +5,20 @@ import { LearningSection } from '../components/sections/LearningSection'
 import { ProjectsSection } from '../components/sections/ProjectsSection'
 import { SkillsSection } from '../components/sections/SkillsSection'
 import { profile } from '../content'
+import { AvatarCompanion } from '../features/avatar/AvatarCompanion'
 import { useMeta } from '../lib/useMeta'
 
 export default function Home() {
   useMeta(undefined, profile.data.headline)
+  // One avatar for the whole page: it docks beside each section in turn (see AvatarCompanion).
   return (
-    <>
+    <AvatarCompanion traits={profile.data.avatar}>
       <Hero />
       <About />
       <ProjectsSection />
       <SkillsSection />
       <LearningSection />
       <ContactSection />
-    </>
+    </AvatarCompanion>
   )
 }

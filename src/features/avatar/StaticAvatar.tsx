@@ -9,7 +9,7 @@ export function StaticAvatar() {
       src={`${import.meta.env.BASE_URL}avatar.png`}
       width={640}
       height={640}
-      alt="Avatar illustration"
+      alt=""
       decoding="async"
       draggable={false}
       className="h-full w-full object-contain"

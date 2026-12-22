@@ -1,24 +1,26 @@
 import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react'
 import { Link } from '../../lib/router'
-import { AvatarView } from '../../features/avatar/AvatarView'
+import { AvatarAnchor } from '../../features/avatar/AvatarCompanion'
 import { profile } from '../../content'
 import { Badge } from '../ui/badge'
+import { BrandIcon, hasBrandIcon } from '../ui/brand-icon'
 import { Button } from '../ui/button'
 import { Container } from '../layout/Container'
 
 /**
  * Left-aligned hero on the same max-w-6xl grid as the other sections. The avatar flies in from the left, settles beside the text and keeps
- * looking at the mouse (see features/avatar).
+ * looking at the mouse; this column only reserves its room: the home page's AvatarCompanion docks it here and then takes it
+ * along to the other sections (see features/avatar).
  */
 export function Hero() {
-  const { name, headline, avatar, links, availability, location, cvUrl } = profile.data
+  const { name, headline, links, availability, location, cvUrl } = profile.data
   return (
-    <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-4 sm:pb-6">
+    <section data-avatar-section className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-4 sm:pb-6 xl:py-24">
       {/* one soft lavender glow from the top */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,oklch(0.7_0.12_295/0.16),transparent_70%)]" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(oklch(1_0_0/0.07)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--dots)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
       />
 
       {/* One column on small screens (avatar under the text); on wide ones the avatar gets
@@ -26,7 +28,7 @@ export function Hero() {
       <Container className="relative flex flex-col xl:grid xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-center xl:gap-12 2xl:grid-cols-[minmax(0,1fr)_26rem]">
         <div className="flex max-w-2xl flex-col items-start text-left xl:max-w-none">
           {availability && (
-            <Badge variant="outline" className="animate-fade-up gap-2 bg-white/5 px-3 py-1 text-sm text-foreground">
+            <Badge variant="outline" className="animate-fade-up gap-2 bg-surface px-3 py-1 text-sm text-foreground">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
@@ -34,7 +36,7 @@ export function Hero() {
               {availability}
             </Badge>
           )}
-          <p className="mt-6 animate-fade-up text-lg xl:mt-8 text-muted-foreground [animation-delay:80ms]">Hi, I’m</p>
+          <p className="mt-6 animate-fade-up text-lg xl:mt-8 xl:first:mt-0 text-muted-foreground [animation-delay:80ms]">Hi, I’m</p>
           <h1 className="text-gradient mt-1 animate-fade-up pb-2 text-6xl font-semibold tracking-tighter [animation-delay:140ms] sm:text-7xl xl:text-[5.5rem] xl:leading-[1.05]">
             {name}
           </h1>
@@ -64,26 +66,29 @@ export function Hero() {
                 <a href="#contact">Get in touch</a>
               </Button>
             )}
+            {/* Profile links sit in the CTA row: round logo buttons when we have the brand icon, ghost text otherwise. */}
+            {links.map((l) =>
+              hasBrandIcon(l.label) ? (
+                <Button key={l.url} size="icon" variant="outline" className="size-12" asChild>
+                  <a href={l.url} target="_blank" rel="noreferrer" aria-label={l.label} title={l.label}>
+                    <BrandIcon name={l.label} className="size-5" />
+                  </a>
+                </Button>
+              ) : (
+                <Button key={l.url} size="lg" variant="ghost" asChild>
+                  <a href={l.url} target="_blank" rel="noreferrer">
+                    {l.label} <ArrowUpRight />
+                  </a>
+                </Button>
+              ),
+            )}
           </div>
-
-          <ul className="mt-8 flex animate-fade-up gap-6 text-sm text-muted-foreground [animation-delay:420ms]">
-            {links.map((l) => (
-              <li key={l.url}>
-                <a className="transition-colors hover:text-foreground" href={l.url} rel="noreferrer" target="_blank">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* Avatar: above the text on small screens (visible without scrolling, fading into the name),
             beside it on wide ones. */}
-        <div className="pointer-events-none order-first mx-auto -mt-6 mb-2 w-64 animate-avatar-enter sm:w-72 xl:order-none xl:mt-0 xl:mb-0 xl:w-full">
-          <AvatarView
-            traits={avatar}
-            className="overflow-visible rounded-none bg-transparent [mask-image:linear-gradient(to_bottom,black_70%,transparent_96%)]"
-          />
+        <div className="pointer-events-none order-first mx-auto -mt-6 mb-2 w-64 sm:w-72 xl:order-none xl:mt-0 xl:mb-0 xl:w-full">
+          <AvatarAnchor id="hero" variant="hero" />
         </div>
       </Container>
 

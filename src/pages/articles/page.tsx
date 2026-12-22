@@ -28,7 +28,7 @@ export default function Articles() {
         {list.map(({ slug, data }) => (
           <li key={slug}>
             <Link to="/articles/:slug" params={{ slug }} className="group block h-full rounded-3xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-              <Card className="h-full transition-colors group-hover:border-white/30 group-hover:bg-white/[0.06]">
+              <Card className="h-full transition-colors group-hover:border-border-hover group-hover:bg-surface-card-hover">
                 <p className="text-xs text-muted-foreground">{data.date.toLocaleDateString()}</p>
                 <CardTitle className="text-xl">{data.title}</CardTitle>
                 <CardDescription className="flex-1">{data.summary}</CardDescription>

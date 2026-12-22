@@ -25,7 +25,7 @@ export function TechStack({ title, children }: { title?: string; children: React
 export function StackGroup({ emoji, label, items }: { emoji: string; label: string; items: string }) {
   const list = items.split(',').map((s) => s.trim()).filter(Boolean)
   return (
-    <div className="rounded-xl border border-border bg-white/[0.03] p-4">
+    <div className="rounded-xl border border-border bg-surface-subtle p-4">
       <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
         <span aria-hidden className="text-lg leading-none">{emoji}</span>
         {label}
@@ -35,7 +35,7 @@ export function StackGroup({ emoji, label, items }: { emoji: string; label: stri
           <span
             role="listitem"
             key={item}
-            className="rounded-full border border-border bg-white/5 px-2.5 py-0.5 text-xs text-muted-foreground"
+            className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs text-muted-foreground"
           >
             {item}
           </span>

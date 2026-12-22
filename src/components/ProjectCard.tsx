@@ -13,7 +13,7 @@ export function ProjectCard({ project }: { project: Entry<Project> }) {
       params={{ slug: project.slug }}
       className="group block h-full rounded-3xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
-      <Card className="h-full transition-colors group-hover:border-white/30 group-hover:bg-white/[0.06]">
+      <Card className="h-full transition-colors group-hover:border-border-hover group-hover:bg-surface-card-hover">
         <CardHeader>
           <p className="text-xs text-muted-foreground">{date.getFullYear()}</p>
           <CardTitle className="text-xl">{title}</CardTitle>

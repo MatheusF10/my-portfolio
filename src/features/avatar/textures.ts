@@ -12,7 +12,7 @@ import {
 import type { AvatarTraits } from '../../content/schemas'
 import { LAPEL, lapelInner, lapelOuter, OPEN_NECK, TORSO_ARC, torsoPoint } from './body'
 import { headPoint, PHI0, smooth } from './head'
-import { BEARD_MOUTH_SCALE, MOUTH, mouthDistance } from './mouth'
+import { BEARD_MOUTH_SCALE, CLOSED, MOUTH, mouthDistance } from './mouth'
 
 /**
  * Procedural texture maps for the 3D avatar, generated once per trait set.
@@ -95,11 +95,13 @@ const HAIRLINE_FULL = [
  * Upper edge of a short trimmed beard, without the moustache. It starts a little below the
  * corners of the mouth, leaving a strip of bare skin between them and the moustache, and
  * from there the cheek line rises on a diagonal to sideburns that meet the hair in front of
- * the ears, then falls behind the jaw.
+ * the ears, then falls behind the jaw. Under the lower lip it dips into a rounded patch of
+ * bare chin.
  */
 const BEARD_TOP = [
-  [0, -0.29],
-  [0.25, -0.3],
+  [0, -0.38],
+  [0.15, -0.36],
+  [0.3, -0.315],
   [0.42, -0.315],
   [0.65, -0.3],
   [0.9, -0.21],
@@ -112,7 +114,7 @@ const BEARD_TOP = [
   [Math.PI, -0.6],
 ] as const
 /** How far each kind of hair stands off the skin, as a share of the displacement scale. */
-const HAIR_HEIGHT: Record<AvatarTraits['hairStyle'], number> = { bald: 0, buzz: 0.45, short: 1, long: 1, bun: 1 }
+const HAIR_HEIGHT: Record<AvatarTraits['hairStyle'], number> = { bald: 0, buzz: 0, short: 1, long: 1, bun: 1 }
 const BEARD_HEIGHT = 0.2
 const BROW_HEIGHT = 0.6
 
@@ -130,30 +132,33 @@ function hairDensity(x: number, y: number, z: number, { style, beard }: HairOpti
     if (style !== 'buzz') yb += 0.025 * (0.5 + 0.5 * Math.sin(a * 18)) * smooth(0.9, 0.3, a)
     hair = smooth(yb - 0.02, yb + 0.02, y)
     // a close crop on thinning hair: the crown is sparser, so some scalp shows through
-    if (style === 'buzz') hair *= 1 - 0.3 * smooth(0.42, 0.6, y)
+    if (style === 'buzz') hair *= 1 - 0.4 * smooth(0.42, 0.6, y)
   }
 
   let whiskers = 0
   if (beard) {
     const yt = curve(BEARD_TOP, a)
-    // A crisp edge under the nose; on the cheeks it thins out gradually, the way a natural
-    // cheek line does.
-    const fade = 0.012 + 0.022 * smooth(0.35, 0.8, a) - 0.015 * smooth(1.2, 1.4, a)
-    let b = smooth(yt + 0.008, yt - fade, y)
-    // Dense on the chin and jaw, sparser on the cheeks just under the cheek line.
-    b *= 1 - 0.3 * smooth(0.45, 0.75, a) * smooth(yt - 0.13, yt - 0.01, y)
+    // A trimmed beard: a crisp edge all along, a touch softer on the cheeks.
+    const fade = 0.01 + 0.006 * smooth(0.35, 0.8, a) - 0.004 * smooth(1.2, 1.4, a)
+    let b = smooth(yt + 0.006, yt - fade, y)
+    // Dense on the chin and jaw, a little sparser on the cheeks just under the cheek line.
+    b *= 1 - 0.12 * smooth(0.45, 0.75, a) * smooth(yt - 0.13, yt - 0.01, y)
     if (z > 0.3) {
-      // Moustache: from just under the nose down to the lip, drooping a little and ending
-      // just past the corners of the mouth, clear of the beard below.
-      const top = -0.19 - 0.35 * x * x
-      const m = smooth(top + 0.006, top - 0.01, y) * smooth(-0.254, -0.24, y) * smooth(0.142, 0.12, ax)
+      // Moustache: full, from just under the nose down to the lip, drooping a little and
+      // ending just past the corners of the mouth, clear of the beard below.
+      const top = -0.178 - 0.6 * x * x
+      const m = smooth(top + 0.006, top - 0.01, y) * smooth(-0.236, -0.224, y) * smooth(0.142, 0.12, ax)
       b = Math.max(b, m)
-      const d = mouthDistance(x, y, BEARD_MOUTH_SCALE)
-      // Keep the lips clear: a thin margin under the moustache, a wider one round the full
-      // lower lip.
+      // Keep the closed lips clear (the shell fades the beard round the mouth as it opens, see
+      // mouthCut): a thin margin under the moustache, a wider one round the full lower lip.
+      const d = mouthDistance(x, y, BEARD_MOUTH_SCALE, CLOSED)
       const lower = smooth(MOUTH.top + 0.01, MOUTH.top - 0.03, y)
-      const m0 = 0.006 + 0.016 * lower
+      const m0 = 0.016 + 0.02 * lower
       b *= smooth(m0, m0 + 0.008, d)
+      // Above the lip line, also keep clear of the open smile's wider corners (stray tips of
+      // the moustache would sit right where they rise).
+      const dOpen = mouthDistance(x, y, BEARD_MOUTH_SCALE)
+      b *= 1 - smooth(MOUTH.top - 0.012, MOUTH.top, y) * (1 - smooth(0.006, 0.014, dOpen))
     }
     whiskers = b
   }
@@ -220,12 +225,16 @@ export function makeHairMaps(opts: HairOptions, W = 2048, H = 1024) {
       const density = Math.max(hair, whiskers, brow)
       const g1 = hash(c, r)
       const isBeard = whiskers > hair && whiskers > brow
+      // A buzz cut lies flat on the scalp: short streaks and a crisp hairline, so no strands
+      // seem to stick out of its edge.
+      const isBuzz = opts.style === 'buzz' && hair >= whiskers && hair >= brow
       // Streaks stretched along the strands (down the head) for a combed texture; whiskers
-      // are shorter, so their streaks are too.
-      const g2 = isBeard ? hash((c >> 1) + 7919, (r / 3) | 0) : hash(c >> 1, (r / 6) | 0)
+      // and buzzed hair are shorter, so their streaks are too.
+      const g2 = isBeard ? hash((c >> 1) + 7919, (r / 3) | 0) : isBuzz ? hash(c + 3571, r) : hash(c >> 1, (r / 6) | 0)
       const grain = 0.55 * g1 + 0.45 * g2
-      // A short beard lets some skin show through, less where it grows thickest.
-      const cover = isBeard ? 0.66 + 0.28 * smooth(0.75, 1, whiskers) : 1
+      // A short beard lets some skin show through, less where it grows thickest; a buzz cut,
+      // shaved close, lets the scalp show through all over.
+      const cover = isBeard ? 0.66 + 0.28 * smooth(0.75, 1, whiskers) : isBuzz ? 0.62 : 1
       const i = (r * W + c) * 4
       // Sparse whiskers at the edges catch the light; the dense middle reads darker.
       const shade = isBeard ? 0.62 + 0.42 * g2 + 0.2 * (1 - whiskers) : 0.72 + 0.5 * g2
@@ -233,7 +242,7 @@ export function makeHairMaps(opts: HairOptions, W = 2048, H = 1024) {
       col[i + 1] = Math.min(255, cg * shade)
       col[i + 2] = Math.min(255, cb * shade)
       // Thins out strand by strand towards the edges instead of a hard cut.
-      col[i + 3] = 255 * cover * clamp01((density - grain * 0.6) / 0.4)
+      col[i + 3] = 255 * cover * (isBuzz ? clamp01((density - grain * 0.35) / 0.25) : clamp01((density - grain * 0.6) / 0.4))
       bump[i] = bump[i + 1] = bump[i + 2] = 255 * grain
       bump[i + 3] = 255
     }
@@ -249,38 +258,38 @@ export function makeHairMaps(opts: HairOptions, W = 2048, H = 1024) {
 // ---------------------------------------------------------------------------------------
 // Tortoiseshell acetate
 
-/** Smooth value noise on an integer lattice that wraps every `period` cells. */
-function valueNoise(x: number, y: number, period: number) {
+/** Smooth value noise on an integer lattice that wraps every `period` cells (`periodY` down). */
+function valueNoise(x: number, y: number, period: number, periodY = period) {
   const xi = Math.floor(x)
   const yi = Math.floor(y)
   const tx = smooth(0, 1, x - xi)
   const ty = smooth(0, 1, y - yi)
-  const at = (i: number, j: number) => hash(((i % period) + period) % period, ((j % period) + period) % period)
+  const at = (i: number, j: number) => hash(((i % period) + period) % period, ((j % periodY) + periodY) % periodY)
   const top = at(xi, yi) + (at(xi + 1, yi) - at(xi, yi)) * tx
   const bottom = at(xi, yi + 1) + (at(xi + 1, yi + 1) - at(xi, yi + 1)) * tx
   return top + (bottom - top) * ty
 }
 
 /**
- * Mottled tortoiseshell: honey-amber ground with warm brown clouds and a few near-black
- * flecks, like the front of a classic acetate frame. Tiles seamlessly.
+ * Mottled havana tortoiseshell: a reddish-brown ground with a few amber streaks, darker
+ * umber clouds and near-black flecks, like the front of a classic acetate frame. Tiles seamlessly.
  */
 export function makeTortoiseMap(W = 512, H = 512) {
   const data = new Uint8Array(W * H * 4)
-  const amber = rgb255('#d9952f')
-  const honey = rgb255('#a8611c')
-  const umber = rgb255('#5a2d12')
-  const dark = rgb255('#241008')
+  const amber = rgb255('#c8702c')
+  const honey = rgb255('#80341a')
+  const umber = rgb255('#4a1a0b')
+  const dark = rgb255('#1f0805')
   const mix = (a: readonly number[], b: readonly number[], t: number) => a.map((v, i) => v + (b[i] - v) * t)
   for (let r = 0; r < H; r++) {
     for (let c = 0; c < W; c++) {
       const u = c / W
       const v = r / H
       // large soft clouds, stretched a little so the patches look poured rather than round
-      const big = valueNoise(u * 4, v * 6, 4) * 0.6 + valueNoise(u * 8, v * 12, 8) * 0.3 + valueNoise(u * 16, v * 24, 16) * 0.1
+      const big = valueNoise(u * 4, v * 6, 4, 6) * 0.6 + valueNoise(u * 8, v * 12, 8, 12) * 0.3 + valueNoise(u * 16, v * 24, 16, 24) * 0.1
       const fleck = valueNoise(u * 24, v * 24, 24)
-      let col = mix(amber, honey, smooth(0.38, 0.55, big))
-      col = mix(col, umber, smooth(0.52, 0.66, big))
+      let col = mix(amber, honey, smooth(0.3, 0.42, big))
+      col = mix(col, umber, smooth(0.55, 0.68, big))
       col = mix(col, dark, smooth(0.6, 0.68, big) * 0.65 + smooth(0.8, 0.92, fleck) * 0.35 * smooth(0.45, 0.6, big))
       const i = (r * W + c) * 4
       data[i] = col[0]
@@ -298,12 +307,15 @@ export function makeTortoiseMap(W = 512, H = 512) {
 // Eyes
 
 /**
- * Cartoon eye for a sphere (front at u = 0.25): the whole globe is one brown tone, shaded
- * darker under the upper lid and warmer towards the bottom, with a soft darker rim so it
- * reads cleanly against the skin. No iris or pupil.
+ * Cartoon eye for a sphere (front at u = 0.25), as a colour map and a bump map. The whole
+ * globe is one brown tone, shaded darker under the upper lid and warmer towards the bottom,
+ * with a soft darker rim so it reads cleanly against the skin. No iris or pupil: a dense,
+ * fine grain with a few soft blotches gives it a solid, material feel, and the same grain
+ * goes into the bump map so it catches the light under the eye's smooth clearcoat.
  */
-export function makeEyeMap(color: string, W = 512, H = 256) {
-  const data = new Uint8Array(W * H * 4)
+export function makeEyeMaps(color: string, W = 1024, H = 512) {
+  const col = new Uint8Array(W * H * 4)
+  const bump = new Uint8Array(W * H * 4)
   const [er, eg, eb] = rgb255(color)
   for (let r = 0; r < H; r++) {
     const theta = (1 - (r + 0.5) / H) * Math.PI
@@ -314,16 +326,23 @@ export function makeEyeMap(color: string, W = 512, H = 256) {
       const x = -Math.cos(phi) * st
       const z = Math.sin(phi) * st
       const rr = z > 0 ? Math.hypot(x, y) : 1
+      // soft blotches, then a dense grain at two sizes (texels are near square around the front)
+      const blotch = valueNoise(c / 16, r / 16, W / 16)
+      const grain = 0.45 * valueNoise(c / 4, r / 4, W / 4) + 0.35 * valueNoise(c / 2, r / 2, W / 2) + 0.2 * hash(c, r)
       let k = 0.6 + 0.4 * smooth(0.6, -0.7, y)
       k *= 1 - 0.3 * smooth(0.82, 1, rr)
+      k *= 1 + 0.1 * (blotch - 0.5) + 0.14 * (grain - 0.5)
       const i = (r * W + c) * 4
-      data[i] = Math.min(255, er * k)
-      data[i + 1] = Math.min(255, eg * k)
-      data[i + 2] = Math.min(255, eb * k)
-      data[i + 3] = 255
+      col[i] = Math.min(255, er * k)
+      col[i + 1] = Math.min(255, eg * k)
+      col[i + 2] = Math.min(255, eb * k)
+      col[i + 3] = 255
+      const h = 0.5 + 0.35 * (grain - 0.5) + 0.15 * (blotch - 0.5)
+      bump[i] = bump[i + 1] = bump[i + 2] = Math.round(clamp01(h) * 255)
+      bump[i + 3] = 255
     }
   }
-  return texture(data, W, H, true)
+  return { map: texture(col, W, H, true), bump: texture(bump, W, H, false) }
 }
 
 // ---------------------------------------------------------------------------------------

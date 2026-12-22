@@ -1,14 +1,191 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0c0c12" />
     <meta name="description" content="Personal portfolio" />
+    <script>
+      // Resolve the theme before first paint (saved choice > system preference). Keep in sync with src/lib/theme.ts.
+      ;(function () {
+        var dark = true
+        try {
+          var saved = localStorage.getItem('theme')
+          dark = saved === 'light' || saved === 'dark' ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        } catch (e) {
+          try {
+            dark = matchMedia('(prefers-color-scheme: dark)').matches
+          } catch (e2) {}
+        }
+        var root = document.documentElement
+        root.classList.toggle('dark', dark)
+        root.style.colorScheme = dark ? 'dark' : 'light'
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', dark ? '#0c0c12' : '#fbfbfd')
+
+        // Loading screen (#splash below): holds the entrance animations until it leaves (see src/lib/splash.ts).
+        // Safety net: if the app never dismisses it, reveal whatever is there after 8 s.
+        root.classList.add('splash-active')
+        setTimeout(function () {
+          var splash = document.getElementById('splash')
+          if (!root.classList.contains('splash-active')) return
+          root.classList.remove('splash-active')
+          if (splash) {
+            splash.classList.add('leaving')
+            splash.setAttribute('aria-hidden', 'true')
+            setTimeout(function () {
+              if (splash.parentNode) splash.parentNode.removeChild(splash)
+            }, 1000)
+          }
+          window.dispatchEvent(new Event('splash:leave'))
+        }, 8000)
+      })()
+    </script>
+    <style>
+      /* Loading screen, painted before any JS. Colours are the tokens in src/index.css (keep in sync). */
+      html.splash-active {
+        overflow: hidden;
+      }
+      #splash {
+        --splash-bg: oklch(0.985 0.004 285);
+        --splash-track: oklch(0.2 0.02 285 / 10%);
+        --splash-glow: oklch(0.7 0.12 295 / 0.16);
+        --splash-g1: oklch(0.36 0.13 275);
+        --splash-g2: oklch(0.51 0.2 298);
+        --splash-g3: oklch(0.57 0.18 340);
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(60% 50% at 50% 0%, var(--splash-glow), transparent 70%), var(--splash-bg);
+        transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      html.dark #splash {
+        --splash-bg: oklch(0.145 0.015 285);
+        --splash-track: oklch(1 0 0 / 10%);
+        --splash-g1: oklch(0.87 0.08 260);
+        --splash-g2: oklch(0.79 0.13 298);
+        --splash-g3: oklch(0.81 0.12 340);
+      }
+      #splash .splash-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        animation: splash-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        transition:
+          transform 0.8s cubic-bezier(0.33, 1, 0.68, 1),
+          filter 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+      }
+      #splash .splash-mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 88px;
+        height: 88px;
+      }
+      #splash .splash-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, transparent 0deg, var(--splash-g1) 90deg, var(--splash-g2) 200deg, var(--splash-g3) 320deg, transparent 360deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+        animation: splash-spin 1.4s linear infinite;
+      }
+      #splash .splash-initials {
+        font: 600 28px/1 ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+        letter-spacing: -0.04em;
+        background: linear-gradient(100deg, var(--splash-g1), var(--splash-g2) 55%, var(--splash-g3));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #splash .splash-bar {
+        position: relative;
+        width: 120px;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--splash-track);
+      }
+      #splash .splash-bar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--splash-g1), var(--splash-g2), var(--splash-g3));
+        animation: splash-slide 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+      #splash .splash-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      #splash.leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash.leaving .splash-content {
+        transform: scale(1.06);
+        filter: blur(8px);
+      }
+      @keyframes splash-in {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+      }
+      @keyframes splash-spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @keyframes splash-slide {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(250%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash .splash-content,
+        #splash .splash-ring,
+        #splash .splash-bar::after {
+          animation: none;
+        }
+        #splash .splash-bar::after {
+          transform: translateX(75%);
+        }
+        #splash.leaving .splash-content {
+          transform: none;
+          filter: none;
+        }
+      }
+    </style>
+    <noscript><style>#splash { display: none; }</style></noscript>
     <title>Matheus Ferraz | Portfolio</title>
   </head>
   <body>
+    <div id="splash" role="status">
+      <div class="splash-content" aria-hidden="true">
+        <div class="splash-mark">
+          <span class="splash-ring"></span>
+          <span class="splash-initials">MF</span>
+        </div>
+        <div class="splash-bar"></div>
+      </div>
+      <span class="splash-sr">Loading portfolio</span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

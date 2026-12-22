@@ -12,7 +12,7 @@ function LevelDots({ level }: { level: number }) {
   return (
     <span className="flex gap-1" aria-hidden="true">
       {LEVELS.map((_, i) => (
-        <span key={i} className={`size-1.5 rounded-full ${i < level ? 'bg-foreground' : 'bg-white/15'}`} />
+        <span key={i} className={`size-1.5 rounded-full ${i < level ? 'bg-foreground' : 'bg-surface-strong'}`} />
       ))}
     </span>
   )
@@ -33,7 +33,7 @@ export function SkillGroupRow({ category, items }: { category: string; items: En
           <li
             key={slug}
             title={levelLabel(data)}
-            className="flex items-center gap-3 rounded-full border border-border bg-white/[0.03] py-2 pr-4 pl-4 text-sm"
+            className="flex items-center gap-3 rounded-full border border-border bg-surface-subtle py-2 pr-4 pl-4 text-sm"
           >
             <span className="font-medium">{data.name}</span>
             <LevelDots level={data.level} />

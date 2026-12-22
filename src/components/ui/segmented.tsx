@@ -28,7 +28,7 @@ export function Segmented<V extends string>({
       role="group"
       aria-label={label}
       className={cn(
-        'relative inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-white/5 p-1 [scrollbar-width:none]',
+        'relative inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-surface p-1 [scrollbar-width:none]',
         className,
       )}
     >

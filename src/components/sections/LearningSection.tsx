@@ -14,16 +14,18 @@ export function LearningSection() {
   const latestArticles = articles.slice(0, 3)
   if (latestCourses.length === 0 && latestArticles.length === 0) return null
   return (
-    <Container className="py-10 sm:py-14 lg:py-20">
-      <SectionHeading eyebrow="Learning & writing" title="Always learning" />
+    <Container data-avatar-section className="py-10 sm:py-14 lg:py-20">
+      <SectionHeading eyebrow="Learning & writing" title="Always learning" avatar="learning" />
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
         {latestCourses.length > 0 && (
           <Reveal>
             <Card className="h-full">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <CardTitle>Courses & certifications</CardTitle>
-                <Button variant="ghost" size="sm" asChild>
-                  <Link to="/courses">View all</Link>
+                <Button variant="outline" size="sm" asChild>
+                  <Link to="/courses">
+                    View all <ArrowUpRight />
+                  </Link>
                 </Button>
               </div>
               <ul className="divide-y divide-border">
@@ -46,10 +48,12 @@ export function LearningSection() {
         {latestArticles.length > 0 && (
           <Reveal delay={100}>
             <Card className="h-full">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <CardTitle>Latest articles</CardTitle>
-                <Button variant="ghost" size="sm" asChild>
-                  <Link to="/articles">View all</Link>
+                <Button variant="outline" size="sm" asChild>
+                  <Link to="/articles">
+                    View all <ArrowUpRight />
+                  </Link>
                 </Button>
               </div>
               <ul className="divide-y divide-border">

@@ -1,10 +1,14 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { dismissSplash } from '../../lib/splash'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
 
 export default function Layout() {
   const { pathname, hash } = useLocation()
+
+  // First render: let the loading screen leave once this page (and its fonts / avatar still) is ready.
+  useEffect(() => void dismissSplash(), [])
 
   // New page: start at the top (instantly, so it doesn't look like a scroll animation),
   // unless the URL targets an anchor.

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps } from 'react'
+import { whenSplashGone } from '../lib/splash'
 import { cn } from '../lib/utils'
 
 /** Fades and lifts its children into view the first time they scroll on screen. */
@@ -18,8 +19,13 @@ export function Reveal({ className, style, delay = 0, ...props }: ComponentProps
       },
       { threshold: 0.12 },
     )
-    io.observe(el)
-    return () => io.disconnect()
+    // Not behind the loading screen: start watching once it leaves.
+    let cancelled = false
+    void whenSplashGone().then(() => !cancelled && io.observe(el))
+    return () => {
+      cancelled = true
+      io.disconnect()
+    }
   }, [])
 
   return (

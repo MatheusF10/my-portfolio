@@ -36,7 +36,7 @@
 | 🎨 | **Tailwind CSS v4** | Estilo utilitário com componentes `ui/` reutilizáveis |
 | 📄 | **Conteúdo em MDX** | Projetos, artigos, cursos e skills versionados no Git |
 | 🛡️ | **Frontmatter validado** | Schemas Zod — conteúdo inválido quebra o build |
-| 🧑‍🎤 | **Avatar 3D procedural** | Three.js / react-three-fiber, configurável por traços |
+| 🧑‍🎤 | **Avatar 3D procedural** | Three.js / react-three-fiber, configurável por traços; acompanha o visitante pelas secções da homepage, sorri quando ele clica e dá piscadelas |
 | 🧭 | **Rotas baseadas em ficheiros** | Routing com o **ts-file-router**, tecnologia desenvolvida por mim |
 | 📐 | **Spec-driven development** | Propostas e specs geridas com OpenSpec |
 | 🤖 | **CI/CD** | GitHub Actions + deploy em GitHub Pages |
